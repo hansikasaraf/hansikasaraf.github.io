@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hansika Saraf — Portfolio</title>
+<meta name="description" content="Hansika Saraf writes flight software for small satellites and CanSats and the ground segment software that talks to them.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0d12; --bg2:#11141b; --card:#161a23; --line:#262c38;
+  --text:#e8ebf1; --muted:#9aa3b2; --accent:#c9a3ff; --accent2:#5ac8fa; --chip:#1e2430;
+  --maxw:1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--accent2);text-decoration:none}
+a:hover{text-decoration:underline}
+.mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(11,13,18,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+nav .brand{font-weight:700;letter-spacing:.02em}
+nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0}
+nav ul a{color:var(--muted);font-size:14px}
+nav ul a:hover{color:var(--text);text-decoration:none}
+@media(max-width:700px){nav ul{display:none}}
+
+/* hero */
+header.hero{padding:72px 0 48px;border-bottom:1px solid var(--line);background:
+ radial-gradient(900px 400px at 10% -10%,rgba(201,163,255,.14),transparent 60%),
+ radial-gradient(700px 300px at 90% 0%,rgba(90,200,250,.10),transparent 60%)}
+.hero h1{font-size:clamp(34px,6vw,56px);line-height:1.05;margin:0 0 10px;font-weight:800;letter-spacing:-.02em}
+.hero p.lead{font-size:18px;color:var(--muted);max-width:720px;margin:0 0 22px}
+.hero .links{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid var(--line);border-radius:8px;color:var(--text);background:var(--card);font-size:14px;font-weight:500}
+.btn:hover{border-color:var(--accent);text-decoration:none}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#111}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:34px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.kpi b{display:block;font-size:22px;font-weight:700}
+.kpi span{font-size:13px;color:var(--muted)}
+
+/* sections */
+section{padding:56px 0;border-bottom:1px solid var(--line)}
+h2{font-size:28px;margin:0 0 6px;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 28px}
+
+/* project */
+.project{display:grid;grid-template-columns:1.1fr .9fr;gap:34px;padding:34px 0;border-top:1px solid var(--line)}
+.project:first-of-type{border-top:0}
+.project.flip .media{order:2}
+@media(max-width:860px){.project{grid-template-columns:1fr}.project.flip .media{order:0}}
+.project .head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:4px}
+.project h3{font-size:22px;margin:0;font-weight:700}
+.project .when{font-size:13px;color:var(--muted)}
+.project .tag{color:var(--accent);font-weight:600;font-size:14px;margin:0 0 10px}
+.project p{margin:0 0 12px;color:#cfd5e0}
+.project ul{margin:0 0 14px;padding-left:18px;color:#cfd5e0}
+.project li{margin:4px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font-size:12px;padding:4px 9px;border-radius:999px;background:var(--chip);border:1px solid var(--line);color:var(--muted)}
+.stats{display:flex;gap:18px;flex-wrap:wrap;margin:10px 0 14px}
+.stat b{display:block;font-size:20px}
+.stat span{font-size:12px;color:var(--muted)}
+.media{display:grid;gap:10px;align-content:start}
+.media figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.media img{display:block;width:100%;height:auto;cursor:zoom-in;background:#fff}
+.media img.dark{background:#0e1016}
+.media figcaption{font-size:12px;color:var(--muted);padding:8px 12px;border-top:1px solid var(--line)}
+.media .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.media .row.three{grid-template-columns:1fr 1fr 1fr}
+.media .row figure img{aspect-ratio:4/3;object-fit:cover}
+.media .row.three figure img{aspect-ratio:1;object-fit:cover}
+.diagram{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.diagram svg{width:100%;height:auto;display:block}
+.note{font-size:13px;color:var(--muted);border-left:3px solid var(--line);padding-left:12px;margin:10px 0}
+
+/* experience, skills */
+.timeline{display:grid;gap:14px}
+.job{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.job .top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.job h3{margin:0;font-size:17px}
+.job .org{color:var(--muted);font-size:14px}
+.job ul{margin:10px 0 0;padding-left:18px;color:#cfd5e0}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.skill{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.skill h4{margin:0 0 8px;font-size:14px;color:var(--accent)}
+footer{padding:40px 0;color:var(--muted);font-size:13px}
+footer p{margin:6px 0}
+
+/* lightbox */
+dialog.lb{border:0;padding:0;background:transparent;max-width:95vw;max-height:95vh}
+dialog.lb::backdrop{background:rgba(0,0,0,.85)}
+dialog.lb img{max-width:95vw;max-height:92vh;border-radius:8px;background:#fff}
+dialog.lb p{color:#ddd;text-align:center;font-size:13px;margin:8px 0 0}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <div class="brand">Hansika Saraf</div>
+  <ul>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <h1>Flight software, ground segment and embedded AI.</h1>
+  <p class="lead">I write the software that flies on small satellites and CanSats and the ground software that talks to them: STM32 flight code under FreeRTOS, CCSDS coding chains, OpenC3 mission control, and on-board AI pipelines. Third-year B.Tech CSE (AI &amp; DS) at MIT World Peace University, Pune. CGPA 9.07/10.</p>
+  <div class="links">
+    <a class="btn primary" href="mailto:sarafhansika50@gmail.com">Email me</a>
+    <a class="btn" href="https://www.linkedin.com/in/hansika-saraf-946b0932b" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn" href="https://github.com/hansikasaraf" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn" href="Hansika_Saraf_Resume.pdf" target="_blank">Resume (PDF)</a>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><b>1</b><span>CanSat team led to the IN-SPACe grand finale</span></div>
+    <div class="kpi"><b>108 / 34</b><span>commands and telemetry packets in the mission control centre</span></div>
+    <div class="kpi"><b>2</b><span>ends of the UHF link written: flight firmware and ground decoder</span></div>
+    <div class="kpi"><b>1</b><span>startup co-founded (MAAI)</span></div>
+  </div>
+</div></header>
+
+<section id="projects"><div class="wrap">
+  <h2>Projects</h2>
+  <p class="sub">The CanSat, the mission control centre and the UHF firmware are my own work. The projects after those were built as a team and are written that way.</p>
+
+  <!-- CANSAT -->
+  <article id="cansat" class="project">
+    <div class="media">
+      <figure><img class="dark" src="images/cansat_gcs_gui.png" alt="Team Vishwashanti ground station GUI with telemetry values, altitude and velocity plots, a GNSS map, error flags, mission phase indicator and raw packet log"><figcaption>Ground station GUI: telemetry, plots, GNSS map, 3D attitude, mission phase</figcaption></figure>
+      <figure><img loading="lazy" src="images/cansat_mission_profile.jpg" alt="Mission profile from rocket launch through CanSat release, drogue descent, main parachute and landing"><figcaption>Mission profile: release near 1000 m, drogue descent, main parachute at 600 m, guided landing</figcaption></figure>
+      <figure><img loading="lazy" src="images/cansat_software_flow.jpg" alt="Flow chart of the descent logic from sensor inputs through apogee, drogue, main parachute, propeller deployment and recovery"><figcaption>Descent logic</figcaption></figure>
+      <figure><img loading="lazy" src="images/cansat_avionics_block.png" alt="Block diagram of the flight computer board and RF board with their sensors, storage, motors and radio modules"><figcaption>Flight computer and RF board</figcaption></figure>
+      <div class="row">
+        <figure><img loading="lazy" src="images/cansat_bench_test.png" alt="STM32 Nucleo board wired to sensors on a breadboard in front of a laptop"><figcaption>Flight computer bench test</figcaption></figure>
+        <figure><img loading="lazy" src="images/cansat_altitude_plot.jpg" alt="Plot of altitude against time rising and falling by about seven units" style="object-fit:contain"><figcaption>Altitude from the barometer during a drop test</figcaption></figure>
+      </div>
+    </div>
+    <div>
+      <div class="head"><h3>Team Vishwashanti CanSat</h3><span class="when">IN-SPACe CanSat India Student Competition 2026–27</span></div>
+      <p class="tag">Team lead · entire flight software and ground control station · Grand Finalist</p>
+      <p>A 997 g CanSat released at about 1000 m that slows itself with two parachutes, corrects its attitude with a reaction wheel and steers its landing with two propeller outriggers. I led the team (ID 2026-IN-SPACe-CAN-7USAT-011) to the grand finale, held on 1 November 2026, wrote all of the flight software and all of the ground station software, and drove the system architecture through PDR, CDR and FRR.</p>
+      <ul>
+        <li><b>Flight software</b> on an STM32L4R5 in Embedded C: sensor acquisition, the descent state machine (BOOT → STANDBY → ASCENT → DESCENT → RECOVERY), burn-wire release, outrigger and reaction-wheel motor control, telemetry packetisation, and logging to SD card and external flash.</li>
+        <li><b>Ground control station</b>: a custom GUI with live telemetry, plots, a GNSS map, real-time 3D attitude, error flags, a mission-phase indicator, a raw packet log and CSV logging.</li>
+        <li><b>Descent</b>: drogue parachute at apogee (15–20 m/s), main parachute at 600 m (1–3 m/s), a single yaw-axis BLDC reaction wheel for attitude correction, and a nichrome burn-wire with torsional spring for release.</li>
+        <li><b>Avionics</b>: IMU, pressure/temperature and current/voltage sensors over I2C, GNSS over UART, SD card over SDMMC, external flash over SPI and a horizontal camera, powered by a 3S Samsung INR21700-50S pack.</li>
+        <li><b>Two radio links</b> on a separate RF board: XBee Pro at 2.4 GHz as the primary and LoRa E22-900T22D at 865 MHz as the backup, with Yagi-Uda ground antennas (18 dBi and 14.5 dBi).</li>
+        <li>43 mission requirements tracked to full compliance.</li>
+      </ul>
+      <div class="stats">
+        <div class="stat"><b>997 g</b><span>CanSat mass</span></div>
+        <div class="stat"><b>~1000 m</b><span>release altitude</span></div>
+        <div class="stat"><b>43</b><span>requirements, all compliant</span></div>
+        <div class="stat"><b>2</b><span>radio links, primary and backup</span></div>
+      </div>
+      <div class="chips"><span class="chip">STM32L4</span><span class="chip">Embedded C</span><span class="chip">Python GUI</span><span class="chip">XBee</span><span class="chip">LoRa</span><span class="chip">GNSS</span><span class="chip">I2C / SPI / UART / SDMMC</span></div>
+    </div>
+  </article>
+
+  <!-- MCC -->
+  <article id="mcc" class="project flip">
+    <div class="media">
+      <div class="diagram">
+        <svg viewBox="0 0 640 250" xmlns="http://www.w3.org/2000/svg" font-family="Inter,system-ui,sans-serif" font-size="12" role="img" aria-label="Mission control centre data path: OpenC3 COSMOS plugin, Ruby interface with coding, ground station server">
+          <defs><marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9aa3b2"/></marker></defs>
+          <text x="320" y="22" text-anchor="middle" fill="#c9a3ff" font-size="11">telecommands (CLTU) →</text>
+          <g fill="#161a23" stroke="#5ac8fa" stroke-width="1.5">
+            <rect x="20" y="36" width="180" height="170" rx="10"/><rect x="240" y="36" width="160" height="170" rx="10"/><rect x="440" y="36" width="180" height="170" rx="10"/>
+          </g>
+          <g fill="#e8ebf1" text-anchor="middle" font-weight="700">
+            <text x="110" y="62">OpenC3 COSMOS plugin</text><text x="320" y="62">Ruby interface</text><text x="530" y="62">Ground station server</text>
+          </g>
+          <g fill="#1e2430" stroke="#3a4454">
+            <rect x="34" y="76" width="152" height="28" rx="6"/><rect x="34" y="110" width="152" height="28" rx="6"/>
+            <rect x="254" y="76" width="132" height="28" rx="6"/><rect x="254" y="110" width="132" height="28" rx="6"/><rect x="254" y="144" width="132" height="28" rx="6"/>
+            <rect x="454" y="76" width="152" height="28" rx="6"/><rect x="454" y="110" width="152" height="28" rx="6"/>
+          </g>
+          <g fill="#e8ebf1" text-anchor="middle" font-size="11">
+            <text x="110" y="94">108 commands</text><text x="110" y="128">34 telemetry packets</text>
+            <text x="320" y="94">WebSocket</text><text x="320" y="128">RS + Viterbi decode ↓</text><text x="320" y="162">scramble + BCH encode ↑</text>
+            <text x="530" y="94">UHF 433 MHz · TC + TM</text><text x="530" y="128">S-band · TM</text>
+          </g>
+          <g fill="#9aa3b2" text-anchor="middle" font-size="11">
+            <text x="110" y="160">limits + operator screens:</text><text x="110" y="176">ADCS · EPS · UHF</text><text x="110" y="192">S-band · Payload</text>
+            <text x="320" y="192">replaced direct UDP</text>
+            <text x="530" y="160">radio link to the</text><text x="530" y="176">spacecraft</text>
+          </g>
+          <g stroke="#c9a3ff" stroke-width="1.6" marker-end="url(#am)">
+            <line x1="200" y1="90" x2="240" y2="90"/><line x1="400" y1="90" x2="440" y2="90"/>
+          </g>
+          <g stroke="#5ac8fa" stroke-width="1.6" marker-end="url(#am)">
+            <line x1="440" y1="124" x2="400" y2="124"/><line x1="240" y1="124" x2="200" y2="124"/>
+          </g>
+          <text x="320" y="232" text-anchor="middle" fill="#5ac8fa" font-size="11">← telemetry frames</text>
+        </svg>
+      </div>
+    </div>
+    <div>
+      <div class="head"><h3>Mission Control Centre</h3><span class="when">STeRG, MIT-WPU · Aug 2026</span></div>
+      <p class="tag">The operator's side of the STeRG CubeSat, built as an OpenC3 COSMOS plugin</p>
+      <p>The mission control centre is where every command to the satellite starts and where every telemetry frame ends up. I built it as a custom OpenC3 COSMOS plugin and wrote the coding layer that sits between COSMOS and the ground station radio.</p>
+      <ul>
+        <li>Defined <b>108 commands and 34 telemetry packets</b>, with limits and operator screens for ADCS, EPS, UHF, S-band and payload.</li>
+        <li>Replaced the direct UDP link with a <b>WebSocket interface</b> to the ground station server, carrying UHF commands and telemetry and S-band telemetry.</li>
+        <li>Implemented all <b>ground-side coding in Ruby</b>: Reed-Solomon and convolutional decoding of the downlink, scrambling and BCH encoding of uplink CLTUs.</li>
+        <li>Also the CFDP ground end (entity 23) for the <a href="#ota">OTA file transfer</a> project below.</li>
+      </ul>
+      <div class="stats">
+        <div class="stat"><b>108</b><span>commands</span></div>
+        <div class="stat"><b>34</b><span>telemetry packets</span></div>
+        <div class="stat"><b>5</b><span>subsystems with screens</span></div>
+      </div>
+      <div class="chips"><span class="chip">OpenC3 COSMOS 6.10</span><span class="chip">Ruby</span><span class="chip">Docker</span><span class="chip">WebSocket</span><span class="chip">Reed-Solomon</span><span class="chip">Convolutional coding</span><span class="chip">BCH / CLTU</span></div>
+    </div>
+  </article>
+
+  <!-- UHF -->
+  <article id="uhf" class="project">
+    <div class="media">
+      <div class="diagram">
+        <svg viewBox="0 0 640 310" xmlns="http://www.w3.org/2000/svg" font-family="Inter,system-ui,sans-serif" font-size="11" role="img" aria-label="UHF firmware: downlink coding chain, uplink telecommand decode, link states and FreeRTOS tasks">
+          <defs><marker id="au" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9aa3b2"/></marker></defs>
+          <!-- downlink -->
+          <text x="20" y="22" fill="#c9a3ff" font-weight="600">Downlink</text>
+          <g fill="#1e2430" stroke="#3a4454">
+            <rect x="20" y="32" width="85" height="40" rx="6"/><rect x="123" y="32" width="85" height="40" rx="6"/><rect x="226" y="32" width="85" height="40" rx="6"/><rect x="329" y="32" width="85" height="40" rx="6"/><rect x="432" y="32" width="85" height="40" rx="6"/>
+          </g>
+          <rect x="535" y="32" width="85" height="40" rx="6" fill="#161a23" stroke="#c9a3ff" stroke-width="1.5"/>
+          <g fill="#e8ebf1" text-anchor="middle">
+            <text x="62" y="56">OBC frames</text><text x="165" y="56">PN scrambler</text><text x="268" y="56">RS(255,223)</text><text x="371" y="56">conv 1/2</text>
+            <text x="474" y="49">4GFSK</text><text x="474" y="64" fill="#9aa3b2">Si4464</text>
+            <text x="577" y="56" font-weight="600">433 MHz</text>
+          </g>
+          <g stroke="#c9a3ff" stroke-width="1.4" marker-end="url(#au)">
+            <line x1="105" y1="52" x2="123" y2="52"/><line x1="208" y1="52" x2="226" y2="52"/><line x1="311" y1="52" x2="329" y2="52"/><line x1="414" y1="52" x2="432" y2="52"/><line x1="517" y1="52" x2="535" y2="52"/>
+          </g>
+          <!-- uplink -->
+          <text x="20" y="100" fill="#5ac8fa" font-weight="600">Uplink</text>
+          <g fill="#1e2430" stroke="#3a4454">
+            <rect x="20" y="110" width="188" height="40" rx="6"/><rect x="226" y="110" width="291" height="40" rx="6"/>
+          </g>
+          <rect x="535" y="110" width="85" height="40" rx="6" fill="#161a23" stroke="#5ac8fa" stroke-width="1.5"/>
+          <g fill="#e8ebf1" text-anchor="middle">
+            <text x="114" y="134">telecommand to OBC</text><text x="371" y="134">BCH CLTU decode</text><text x="577" y="134" font-weight="600">433 MHz</text>
+          </g>
+          <g stroke="#5ac8fa" stroke-width="1.4" marker-end="url(#au)">
+            <line x1="535" y1="130" x2="517" y2="130"/><line x1="226" y1="130" x2="208" y2="130"/>
+          </g>
+          <!-- states -->
+          <rect x="20" y="172" width="400" height="124" rx="10" fill="#11141b" stroke="#262c38"/>
+          <text x="34" y="194" fill="#e8ebf1" font-weight="600">Link states</text>
+          <g fill="#1e2430" stroke="#3a4454">
+            <rect x="34" y="216" width="100" height="36" rx="6"/><rect x="244" y="216" width="70" height="36" rx="6"/><rect x="336" y="216" width="72" height="36" rx="6"/>
+          </g>
+          <g fill="#e8ebf1" text-anchor="middle" font-weight="600">
+            <text x="84" y="238">BEACONING</text><text x="279" y="238">G_PASS</text><text x="372" y="238">FALLBACK</text>
+          </g>
+          <text x="189" y="218" text-anchor="middle" fill="#c9a3ff" font-size="10">nonce handshake</text>
+          <g stroke="#9aa3b2" stroke-width="1.2" marker-end="url(#au)">
+            <line x1="134" y1="227" x2="244" y2="227"/><line x1="244" y1="242" x2="134" y2="242"/><line x1="314" y1="234" x2="336" y2="234"/>
+          </g>
+          <text x="34" y="280" fill="#9aa3b2" font-size="10">self-built beacons when the OBC is off</text>
+          <!-- rtos -->
+          <rect x="436" y="172" width="184" height="124" rx="10" fill="#161a23" stroke="#5ac8fa" stroke-width="1.5"/>
+          <g text-anchor="middle">
+            <text x="528" y="198" fill="#5ac8fa" font-weight="700" font-size="12">FreeRTOS · 6 tasks</text>
+            <text x="528" y="222" fill="#e8ebf1">CCSDS framing · FEC</text>
+            <text x="528" y="240" fill="#e8ebf1">radio · housekeeping</text>
+            <text x="528" y="270" fill="#9aa3b2">flash-backed TLM FIFO</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+    <div>
+      <div class="head"><h3>UHF Communications Firmware</h3><span class="when">STeRG, MIT-WPU · Mar 2026</span></div>
+      <p class="tag">The on-board end of the 433 MHz command and telemetry link</p>
+      <p>Firmware for the CubeSat's 433 MHz UHF board on an STM32U575 under FreeRTOS. I worked both ends of this link: this firmware on board and the Ruby decoder in the mission control centre.</p>
+      <ul>
+        <li>CCSDS framing, FEC, radio driving and housekeeping split across <b>six FreeRTOS tasks</b>.</li>
+        <li><b>Downlink chain</b>: PN scrambling → <b>Reed-Solomon (255,223)</b> → rate-1/2 convolutional coding → 64-byte <b>4GFSK</b> frames on the Si4464.</li>
+        <li><b>Uplink</b>: decodes <b>BCH-coded CLTU</b> telecommands.</li>
+        <li>States <b>BEACONING, G_PASS and FALLBACK</b> with a <b>nonce-based ground handshake</b>, a flash-backed telemetry FIFO, and self-built beacons when the OBC is off.</li>
+      </ul>
+      <div class="chips"><span class="chip">STM32U575</span><span class="chip">FreeRTOS</span><span class="chip">Si4464</span><span class="chip">C</span><span class="chip">CCSDS</span><span class="chip">Reed-Solomon</span><span class="chip">4GFSK</span></div>
+    </div>
+  </article>
+
+  <!-- THEIA -->
+  <article id="theia" class="project flip">
+    <div class="media">
+      <figure><img loading="lazy" src="images/theia_arch.png" alt="THEIA process architecture diagram"><figcaption>Process tree: supervisor, two Coral workers, camera capture</figcaption></figure>
+      <div class="row">
+        <figure><img loading="lazy" src="images/theia_flow.png" alt="Flow of images from the source folders through the Coral 1 screening stage to the Coral 2 application stage" style="object-fit:contain"><figcaption>Image flow through the two Coral stages</figcaption></figure>
+        <figure><img loading="lazy" src="images/theia_hero.jpg" alt="Render of the THEIA payload enclosure"><figcaption>Payload enclosure, 142 × 85 × 84.5 mm, designed by teammate</figcaption></figure>
+      </div>
+    </div>
+    <div>
+      <div class="head"><h3>THEIA: Onboard Image Screening Pipeline</h3><span class="when">STeRG, MIT-WPU · Jul 2026</span></div>
+      <p class="tag">Team project · the satellite decides which images are worth keeping</p>
+      <p>Our team built a real-time image screening pipeline on a Raspberry Pi CM5 with two Coral Edge TPUs, so that only useful images reach the application model.</p>
+      <ul>
+        <li>The image quality and cloud-assessment models (under 8 MB combined) share the <b>first Coral</b>; the application model runs on the <b>second</b>.</li>
+        <li>Each image is classified <b>passed, cropped or rejected</b> from its quality score and cloud coverage.</li>
+        <li>Capture and both inference stages run as <b>separate processes</b> linked by bounded queues, monitored from a PyQt5 dashboard.</li>
+      </ul>
+      <div class="stats">
+        <div class="stat"><b>5.4 ms</b><span>IQA inference on Coral</span></div>
+        <div class="stat"><b>8.2 ms</b><span>cloud model on Coral</span></div>
+        <div class="stat"><b>2–3 s</b><span>application model swap</span></div>
+      </div>
+      <div class="chips"><span class="chip">Raspberry Pi CM5</span><span class="chip">2× Coral Edge TPU</span><span class="chip">TensorFlow Lite</span><span class="chip">Python</span><span class="chip">PyQt5</span></div>
+    </div>
+  </article>
+
+  <!-- ARES -->
+  <article id="ares" class="project">
+    <div class="media">
+      <figure><img loading="lazy" src="images/ares_drone.jpg" alt="Photo of the ARES quadcopter on a bench with the Raspberry Pi 5 and camera mounted on top"><figcaption>ARES on the bench: Raspberry Pi 5 and camera on the frame, Pixhawk underneath</figcaption></figure>
+      <div class="diagram">
+        <svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" font-family="Inter,system-ui,sans-serif" font-size="12" role="img" aria-label="ARES architecture: sensors, Raspberry Pi 5 with Hailo-8L, Pixhawk 6C and the ground station">
+          <defs><marker id="ar4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9aa3b2"/></marker></defs>
+          <rect x="20" y="20" width="400" height="260" rx="12" fill="#11141b" stroke="#5ac8fa" stroke-width="1.5"/>
+          <text x="220" y="42" text-anchor="middle" fill="#5ac8fa" font-weight="700">On the drone</text>
+          <g fill="#1e2430" stroke="#3a4454">
+            <rect x="35" y="60" width="110" height="40" rx="6"/><rect x="35" y="112" width="110" height="40" rx="6"/><rect x="35" y="164" width="110" height="40" rx="6"/><rect x="35" y="216" width="110" height="40" rx="6"/>
+            <rect x="175" y="60" width="230" height="110" rx="8"/><rect x="175" y="190" width="230" height="66" rx="8"/>
+          </g>
+          <g fill="#e8ebf1" text-anchor="middle" font-size="11">
+            <text x="90" y="84">2D LiDAR</text><text x="90" y="136">Camera</text><text x="90" y="188">Optical flow + ToF</text><text x="90" y="240">IMU</text>
+            <text x="290" y="80" font-weight="700">Raspberry Pi 5 + Hailo-8L · ROS 2</text>
+            <text x="290" y="100">SLAM map → frontier exploration</text><text x="290" y="118">A* path planning → Nav2</text>
+            <text x="290" y="140">YOLOv8n survivor detection</text><text x="290" y="158" fill="#9aa3b2">tags survivor grid cell on the live map</text>
+            <text x="290" y="212" font-weight="700">Pixhawk 6C · ArduPilot</text><text x="290" y="232">EKF3 fuses flow + ToF for GPS-denied position hold</text>
+          </g>
+          <g stroke="#9aa3b2" stroke-width="1.2" marker-end="url(#ar4)">
+            <line x1="145" y1="80" x2="175" y2="90"/><line x1="145" y1="132" x2="175" y2="120"/><line x1="145" y1="184" x2="175" y2="220"/><line x1="145" y1="236" x2="175" y2="236"/><line x1="290" y1="170" x2="290" y2="190"/>
+          </g>
+          <rect x="450" y="90" width="170" height="110" rx="12" fill="#161a23" stroke="#c9a3ff" stroke-width="1.5"/>
+          <text x="535" y="118" text-anchor="middle" fill="#c9a3ff" font-weight="700">Ground station</text>
+          <text x="535" y="140" text-anchor="middle" fill="#e8ebf1" font-size="11">live map + video</text>
+          <text x="535" y="158" text-anchor="middle" fill="#e8ebf1" font-size="11">survivor markers</text>
+          <text x="535" y="182" text-anchor="middle" fill="#9aa3b2" font-size="10">private offline network, no cloud</text>
+          <g stroke="#9aa3b2" stroke-width="1.4" marker-end="url(#ar4)"><line x1="420" y1="145" x2="450" y2="145"/></g>
+        </svg>
+      </div>
+    </div>
+    <div>
+      <div class="head"><h3>ARES: GPS-Denied Search and Rescue Drone</h3><span class="when">Smart India Hackathon 2026 · Jul 2026</span></div>
+      <p class="tag">Team project · an indoor drone that maps a building and marks where survivors are</p>
+      <p>Inside a damaged building there is no GPS and usually no network. Our team built an autonomous drone that maps the building, finds survivors with on-board vision and shows the rescue team where they are.</p>
+      <ul>
+        <li>Maps hazardous buildings with <b>LiDAR SLAM</b> and navigates with <b>frontier exploration</b> and <b>A*</b> path planning.</li>
+        <li><b>YOLOv8n</b> on a Raspberry Pi 5 with a Hailo-8L detects survivors and tags their grid cell on the live map.</li>
+        <li>Optical flow and ToF fused in <b>ArduPilot EKF3</b> for position hold without GPS.</li>
+        <li>Map, video and survivor markers stream to the ground station over a <b>private offline network</b>, no cloud.</li>
+      </ul>
+      <div class="chips"><span class="chip">ROS 2</span><span class="chip">Nav2</span><span class="chip">Pixhawk 6C</span><span class="chip">ArduPilot</span><span class="chip">Raspberry Pi 5</span><span class="chip">Hailo-8L</span><span class="chip">YOLOv8n</span></div>
+    </div>
+  </article>
+
+  <!-- OTA / CFDP -->
+  <article id="ota" class="project flip">
+    <div class="media">
+      <div class="diagram">
+        <svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" font-family="Inter,system-ui,sans-serif" font-size="12" role="img" aria-label="CFDP file transfer between the mission control centre, the on-board computer and the payload">
+          <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9aa3b2"/></marker></defs>
+          <g fill="#161a23" stroke="#5ac8fa" stroke-width="1.5">
+            <rect x="20" y="30" width="170" height="70" rx="10"/><rect x="235" y="30" width="170" height="70" rx="10"/><rect x="450" y="30" width="170" height="70" rx="10"/>
+          </g>
+          <g fill="#e8ebf1" text-anchor="middle" font-weight="700">
+            <text x="105" y="56">MCC (ground)</text><text x="320" y="56">OBC</text><text x="535" y="56">Payload (CM5)</text>
+          </g>
+          <g fill="#9aa3b2" text-anchor="middle" font-size="11">
+            <text x="105" y="76">OpenC3 COSMOS CFDP</text><text x="105" y="90">entity 23</text>
+            <text x="320" y="76">NASA CF app</text><text x="320" y="90">entity 25</text>
+            <text x="535" y="76">payload computer</text><text x="535" y="90">entity 26</text>
+          </g>
+          <g stroke="#c9a3ff" stroke-width="1.6" marker-end="url(#ar2)">
+            <line x1="190" y1="50" x2="235" y2="50"/><line x1="405" y1="50" x2="450" y2="50"/>
+          </g>
+          <g stroke="#5ac8fa" stroke-width="1.6" marker-end="url(#ar2)">
+            <line x1="450" y1="82" x2="405" y2="82"/><line x1="235" y1="82" x2="190" y2="82"/>
+          </g>
+          <text x="320" y="20" text-anchor="middle" fill="#c9a3ff" font-size="11">uplink AI models →</text>
+          <text x="320" y="118" text-anchor="middle" fill="#5ac8fa" font-size="11">← downlink images</text>
+          <!-- transaction sequence -->
+          <rect x="20" y="140" width="600" height="140" rx="10" fill="#11141b" stroke="#262c38"/>
+          <text x="320" y="162" text-anchor="middle" fill="#e8ebf1" font-weight="600">One CFDP Class 2 transaction (acknowledged)</text>
+          <g fill="#1e2430" stroke="#3a4454">
+            <rect x="35" y="180" width="100" height="34" rx="6"/><rect x="150" y="180" width="100" height="34" rx="6"/><rect x="265" y="180" width="100" height="34" rx="6"/><rect x="380" y="180" width="100" height="34" rx="6"/><rect x="495" y="180" width="110" height="34" rx="6"/>
+          </g>
+          <g fill="#e8ebf1" text-anchor="middle" font-size="11">
+            <text x="85" y="201">Metadata PDU</text><text x="200" y="201">File Data PDUs</text><text x="315" y="201">EOF + checksum</text><text x="430" y="201">NAK → resend</text><text x="550" y="201">Finished + ACK</text>
+          </g>
+          <g stroke="#9aa3b2" stroke-width="1.2" marker-end="url(#ar2)">
+            <line x1="135" y1="197" x2="150" y2="197"/><line x1="250" y1="197" x2="265" y2="197"/><line x1="365" y1="197" x2="380" y2="197"/><line x1="480" y1="197" x2="495" y2="197"/>
+          </g>
+          <text x="320" y="245" text-anchor="middle" fill="#9aa3b2" font-size="11">PDUs ride inside ordinary CCSDS space packets in the TC and TM streams</text>
+          <text x="320" y="264" text-anchor="middle" fill="#9aa3b2" font-size="11">two chained transactions per transfer · retry timers on both sides</text>
+        </svg>
+      </div>
+    </div>
+    <div>
+      <div class="head"><h3>OTA File Transfer</h3><span class="when">STeRG, MIT-WPU · May 2026</span></div>
+      <p class="tag">Team project · I owned the mission control (ground) end</p>
+      <p>Uploading a new AI model to the satellite and pulling images back needs every byte to arrive. Our team set up acknowledged file delivery between the mission control centre, the on-board computer and the payload with CFDP Class 2.</p>
+      <ul>
+        <li>PDUs are carried inside ordinary CCSDS space packets in the telecommand and telemetry streams.</li>
+        <li>Two chained transactions per transfer: <b>uplink AI models</b> to the payload computer, <b>downlink images</b> back.</li>
+        <li>NAK-based retransmission, checksum verification and retry timers.</li>
+        <li>Verified a Class 2 round trip between MCC and OBC on the bench link with <b>byte-identical files</b>.</li>
+      </ul>
+      <div class="chips"><span class="chip">CCSDS CFDP Class 2</span><span class="chip">NASA CF</span><span class="chip">OpenC3 COSMOS</span><span class="chip">Python</span></div>
+    </div>
+  </article>
+
+  <!-- DAA-BOY -->
+  <article id="daaboy" class="project">
+    <div class="media">
+      <div class="row">
+        <figure><img loading="lazy" src="images/daaboy_photo.jpg" alt="Photo of the hand-held DAA-BOY console prototype" style="aspect-ratio:3/4"><figcaption>First prototype</figcaption></figure>
+        <figure><img loading="lazy" src="images/gameboy_iso.png" alt="Render of the v2 DAA-BOY enclosure" style="aspect-ratio:3/4"><figcaption>v2 enclosure, designed by teammate</figcaption></figure>
+      </div>
+    </div>
+    <div>
+      <div class="head"><h3>DAA-BOY: Handheld Game Console</h3><span class="when">PBL-II, Design and Analysis of Algorithms · Apr 2026</span></div>
+      <p class="tag">Team project · a handheld whose word game runs on course algorithms</p>
+      <p>We built a Game Boy-style console on an STM32F446RE and wrote WordQuest for it, a word game in which each part is a core algorithm from the course.</p>
+      <ul>
+        <li>ILI9341 TFT game screen, SSD1306 OLED HUD, joystick input and DFPlayer Mini audio.</li>
+        <li><b>AVL tree</b> lookup, <b>BFS</b> word ladder, <b>backtracking</b> with binary-search pruning and <b>LCS dynamic programming</b>.</li>
+        <li>Merge-sorted leaderboard and a linear-probing hash table; the dictionary lives in Flash to fit <b>128 KB of RAM</b>.</li>
+      </ul>
+      <div class="chips"><span class="chip">STM32F446RE</span><span class="chip">C++</span><span class="chip">AVL · BFS · DP · Backtracking</span></div>
+    </div>
+  </article>
+
+  <!-- MAAI -->
+  <article id="maai" class="project flip">
+    <div class="media">
+      <div class="row three">
+        <figure><img loading="lazy" src="images/maai_printed_closed.jpg" alt="Photo of the printed MAAI casing held in a hand"><figcaption>Casing by teammate</figcaption></figure>
+        <figure><img loading="lazy" src="images/maai_printed_open.jpg" alt="Photo of the open MAAI casing with the PCB, batteries and wiring inside"><figcaption>Inside: custom PCB, twin cells, sensors (PCB by teammate)</figcaption></figure>
+        <figure><img loading="lazy" src="images/maai_proto.jpg" alt="First MAAI prototype on perfboard with an ESP32"><figcaption>First ESP32 prototype on perfboard</figcaption></figure>
+      </div>
+      <figure><img loading="lazy" src="images/maai_gui.png" alt="MAAI caregiver web app"><figcaption>Caregiver web app</figcaption></figure>
+    </div>
+    <div>
+      <div class="head"><h3>MAAI: Medical AI Alert Interface</h3><span class="when">Smart India Hackathon · Aug 2025, now a startup</span></div>
+      <p class="tag">Team project · a wearable remote health monitor for elderly care</p>
+      <p>MAAI started as our Smart India Hackathon entry and is now the product of the startup I co-founded. It watches an elderly person's vital signs and movement and alerts their caregivers.</p>
+      <ul>
+        <li>Monitors heart rate and SpO2 (MAX30102), ECG (AD8232), temperature (MLX90614) and motion (MPU6050).</li>
+        <li>Working <b>ESP32 + FreeRTOS</b> prototype with <b>fall detection</b>.</li>
+        <li>Now being ported to an STM32F446RE with an LTE/GPS module for caregiver alerts.</li>
+        <li>Camera-based monitoring added for falls and unusual behaviour.</li>
+      </ul>
+      <div class="chips"><span class="chip">ESP32</span><span class="chip">STM32F446RE</span><span class="chip">FreeRTOS</span><span class="chip">MAX30102</span><span class="chip">AD8232</span><span class="chip">MLX90614</span><span class="chip">MPU6050</span></div>
+    </div>
+  </article>
+
+  <!-- smaller items -->
+  <article id="more" class="project">
+    <div class="media">
+      <div class="row">
+        <figure><img loading="lazy" src="images/cubesat.jpg" alt="A 1U CubeSat"><figcaption>1U CubeSat form factor (reference photo)</figcaption></figure>
+        <figure><img loading="lazy" src="images/cm5.jpg" alt="Raspberry Pi Compute Module 5"><figcaption>Raspberry Pi CM5 (reference photo)</figcaption></figure>
+      </div>
+    </div>
+    <div>
+      <div class="head"><h3>Publication and education</h3></div>
+      <ul>
+        <li><b>Publication</b>: U-Net Water Body Segmentation for CubeSat Deployment.</li>
+        <li><b>B.Tech Computer Science and Engineering (AI &amp; DS)</b>, MIT World Peace University, Pune. Third year, CGPA 9.07/10.</li>
+        <li><b>Class XII</b>, The Palace School, 2024: 86.8 %.</li>
+        <li><b>Class X</b>, The Palace School, 2022: 97.67 %.</li>
+      </ul>
+    </div>
+  </article>
+</div></section>
+
+<section id="experience"><div class="wrap">
+  <h2>Experience</h2>
+  <p class="sub">Where the projects above were built.</p>
+  <div class="timeline">
+    <div class="job"><div class="top"><div><h3>Co-Founder</h3><div class="org">MAAI, Pune</div></div><div class="org">Jan 2026 – present</div></div>
+      <ul><li>Co-founded a startup building MAAI, an AI-powered wearable that monitors the vital signs of elderly patients and alerts caregivers in real time.</li></ul></div>
+    <div class="job"><div class="top"><div><h3>Software Engineer</h3><div class="org">Space Technology Research Group (STeRG), MIT-WPU, Pune</div></div><div class="org">Jul 2025 – present</div></div>
+      <ul><li>Flight and ground software for the STeRG CubeSat: UHF radio firmware, the mission control centre, CFDP file transfer and the payload AI pipeline.</li><li>Work both ends of the UHF link: on-board encoding in STM32 firmware and ground-side decoding in OpenC3.</li></ul></div>
+    <div class="job"><div class="top"><div><h3>Team Lead</h3><div class="org">Team Vishwashanti CanSat</div></div><div class="org">2026</div></div>
+      <ul><li>Led the team to the IN-SPACe CanSat India grand finale.</li></ul></div>
+  </div>
+</div></section>
+
+<section id="skills"><div class="wrap">
+  <h2>Skills</h2>
+  <p class="sub">Used in the projects above.</p>
+  <div class="skills">
+    <div class="skill"><h4>Languages</h4>C, C++, Python, JavaScript, Ruby</div>
+    <div class="skill"><h4>Frontend</h4>React, JavaScript, HTML, CSS</div>
+    <div class="skill"><h4>Embedded</h4>STM32 (F4, L4, U5), ESP32, Raspberry Pi 5 / CM5, FreeRTOS, HAL drivers, UART, I2C, SPI, SDMMC</div>
+    <div class="skill"><h4>Flight software and ground segment</h4>CCSDS space packets, CFDP, OpenC3 COSMOS, Reed-Solomon, convolutional and BCH coding, XBee, LoRa</div>
+    <div class="skill"><h4>AI and robotics</h4>ROS 2, SLAM, Nav2, YOLOv8, U-Net, TensorFlow Lite, Coral Edge TPU, Hailo-8L</div>
+    <div class="skill"><h4>Tools</h4>STM32CubeIDE, VS Code, Git, Docker, Linux</div>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <h2>Contact</h2>
+  <p class="sub">Open to flight-software, ground-segment and embedded roles and internships.</p>
+  <div class="links" style="display:flex;flex-wrap:wrap;gap:10px">
+    <a class="btn primary" href="mailto:sarafhansika50@gmail.com">sarafhansika50@gmail.com</a>
+    <a class="btn" href="https://www.linkedin.com/in/hansika-saraf-946b0932b" target="_blank" rel="noopener">linkedin.com/in/hansika-saraf-946b0932b</a>
+    <a class="btn" href="https://github.com/hansikasaraf" target="_blank" rel="noopener">github.com/hansikasaraf</a>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <p>© 2026 Hansika Saraf. Diagrams and screenshots are from our own project files and design reviews.</p>
+  <p>Reference photos: Raspberry Pi Compute Module 5 by SparkFun Electronics (CC BY 2.0) and 1U CubeSat by Zen4Telematik (CC BY-SA 4.0), both via Wikimedia Commons.</p>
+</div></footer>
+
+<dialog class="lb" id="lb"><img id="lbimg" alt=""><p id="lbcap"></p></dialog>
+<script>
+const lb=document.getElementById('lb'),li=document.getElementById('lbimg'),lc=document.getElementById('lbcap');
+document.querySelectorAll('.media img').forEach(img=>img.addEventListener('click',()=>{li.src=img.src;li.alt=img.alt;lc.textContent=img.closest('figure')?.querySelector('figcaption')?.textContent||'';lb.showModal();}));
+lb.addEventListener('click',()=>lb.close());
+</script>
+</body>
+</html>
