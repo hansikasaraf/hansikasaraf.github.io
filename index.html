@@ -322,8 +322,42 @@ dialog.lb p{color:#ddd;text-align:center;font-size:13px;margin:8px 0 0}
     </div>
   </article>
 
+  <!-- HERMES -->
+  <article id="hermes" class="project">
+    <div class="media">
+      <figure><img loading="lazy" class="dark" src="images/hermes_dashboard.jpg" alt="Hermes ground station dashboard with two camera feeds, a situation map and an alert feed"><figcaption>Ground-station dashboard: live detections, GPS-tagged alerts on a map, payload telemetry</figcaption></figure>
+      <div class="row">
+        <figure><img loading="lazy" src="images/hermes_drone.jpg" alt="Hermes payload mounted under a quadcopter frame"><figcaption>Payload bolted to the quadcopter frame</figcaption></figure>
+        <figure><img loading="lazy" src="images/hermes_exploded.jpg" alt="Exploded view of the Hermes 3D-printed housing"><figcaption>3D-printed housing, designed by teammate</figcaption></figure>
+      </div>
+      <figure><img loading="lazy" src="images/hermes_results.jpg" alt="Detections of people in aerial disaster scenes, ground truth in the top row and predictions in the bottom row"><figcaption>YOLO11n detections on the C2A test split, ground truth above, predictions below</figcaption></figure>
+      <figure><img loading="lazy" src="images/hermes_pr.png" alt="Precision-recall curve of the trained detector"><figcaption>Precision-recall curve</figcaption></figure>
+    </div>
+    <div>
+      <div class="head"><h3>Hermes: Drone Vision Payload</h3><span class="when">AISA Mini Project, MIT-WPU · Oct – Nov 2026</span></div>
+      <p class="tag">Two-person team project · finding people from the air on a Raspberry Pi CPU</p>
+      <p>From 40 m up a person is a handful of pixels, and after a flood the link to stream video home usually does not exist. Hermes does the looking on the aircraft, on a Raspberry Pi 5 with no accelerator, and sends only short MQTT alerts to the ground. We built it as a team of two, guided by Dr. Devendra Joshi.</p>
+      <ul>
+        <li>Trained a single-class <b>YOLO11n</b> for 100 epochs on C2A, a synthetic disaster dataset of 10,215 aerial images with 360,000+ labelled people, most under 16 × 16 px.</li>
+        <li>Compared it against YOLOv8n and YOLO26n under one protocol; error analysis by box size, pose and scene showed that box size decides nearly everything.</li>
+        <li>Ablated a stride-4 <b>P2 detection head</b> (mAP50 0.791 → 0.809 at about 1.6× CPU time), and evaluated run-time resolution escalation, which we report as a negative result.</li>
+        <li>Zero-shot on real VisDrone footage the model reached 0.094 mAP50, which is the synthetic-to-real gap.</li>
+        <li>Exported to <b>NCNN fp16</b> with no accuracy loss: about 11 fps at 640 px and 18–20 fps at 480 px with a single camera on the Pi CPU.</li>
+        <li>Two Camera Module v1.3 units (forward and down) in a 3D-printed housing that bolts to a quadcopter frame; an MQTT protocol carries detections, retained alerts, status and commands.</li>
+        <li>Ground-station dashboard: dual camera feeds with boxes, a Leaflet situation map, an alert feed with CSV export, and live payload controls over WebSocket.</li>
+      </ul>
+      <div class="stats">
+        <div class="stat"><b>0.791</b><span>mAP50 on C2A test</span></div>
+        <div class="stat"><b>0.509</b><span>mAP50-95</span></div>
+        <div class="stat"><b>0.846 / 0.739</b><span>precision / recall</span></div>
+        <div class="stat"><b>~12 fps</b><span>per camera, two cameras at 480 px</span></div>
+      </div>
+      <div class="chips"><span class="chip">YOLO11n</span><span class="chip">Ultralytics</span><span class="chip">NCNN</span><span class="chip">Raspberry Pi 5</span><span class="chip">MQTT / Mosquitto</span><span class="chip">Leaflet</span><span class="chip">Python</span></div>
+    </div>
+  </article>
+
   <!-- ARES -->
-  <article id="ares" class="project">
+  <article id="ares" class="project flip">
     <div class="media">
       <figure><img loading="lazy" src="images/ares_drone.jpg" alt="Photo of the ARES quadcopter on a bench with the Raspberry Pi 5 and camera mounted on top"><figcaption>ARES on the bench: Raspberry Pi 5 and camera on the frame, Pixhawk underneath</figcaption></figure>
       <div class="diagram">
@@ -369,7 +403,7 @@ dialog.lb p{color:#ddd;text-align:center;font-size:13px;margin:8px 0 0}
   </article>
 
   <!-- OTA / CFDP -->
-  <article id="ota" class="project flip">
+  <article id="ota" class="project">
     <div class="media">
       <div class="diagram">
         <svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" font-family="Inter,system-ui,sans-serif" font-size="12" role="img" aria-label="CFDP file transfer between the mission control centre, the on-board computer and the payload">
@@ -425,7 +459,7 @@ dialog.lb p{color:#ddd;text-align:center;font-size:13px;margin:8px 0 0}
   </article>
 
   <!-- DAA-BOY -->
-  <article id="daaboy" class="project">
+  <article id="daaboy" class="project flip">
     <div class="media">
       <div class="row">
         <figure><img loading="lazy" src="images/daaboy_photo.jpg" alt="Photo of the hand-held DAA-BOY console prototype" style="aspect-ratio:3/4"><figcaption>First prototype</figcaption></figure>
@@ -446,7 +480,7 @@ dialog.lb p{color:#ddd;text-align:center;font-size:13px;margin:8px 0 0}
   </article>
 
   <!-- MAAI -->
-  <article id="maai" class="project flip">
+  <article id="maai" class="project">
     <div class="media">
       <div class="row three">
         <figure><img loading="lazy" src="images/maai_printed_closed.jpg" alt="Photo of the printed MAAI casing held in a hand"><figcaption>Casing by teammate</figcaption></figure>
@@ -466,6 +500,30 @@ dialog.lb p{color:#ddd;text-align:center;font-size:13px;margin:8px 0 0}
         <li>Camera-based monitoring added for falls and unusual behaviour.</li>
       </ul>
       <div class="chips"><span class="chip">ESP32</span><span class="chip">STM32F446RE</span><span class="chip">FreeRTOS</span><span class="chip">MAX30102</span><span class="chip">AD8232</span><span class="chip">MLX90614</span><span class="chip">MPU6050</span></div>
+    </div>
+  </article>
+
+  <!-- MAAI ROBOT -->
+  <article id="maai-robot" class="project flip">
+    <div class="media">
+      <figure><img loading="lazy" src="images/robot_iso.png" alt="Render of the MAAI companion robot with a wearable charging dock on its side"><figcaption>Companion robot v4 with the wearable dock, 230 mm tall, 261 × 160 mm footprint</figcaption></figure>
+      <div class="row">
+        <figure><img loading="lazy" src="images/robot_dock.png" alt="The MAAI wearable lying in the charging pocket beside the robot deck"><figcaption>The MAAI wearable in its charging pocket</figcaption></figure>
+        <figure><img loading="lazy" src="images/robot_xray.png" alt="X-ray render showing the Pi 5, servo, speaker and head electronics"><figcaption>Pi 5, pan servo, speaker and head electronics</figcaption></figure>
+      </div>
+      <figure><img loading="lazy" src="images/robot_exploded.png" alt="Exploded view of the companion robot's printed parts"><figcaption>Exploded view: 10 printed parts, enclosure by teammate</figcaption></figure>
+    </div>
+    <div>
+      <div class="head"><h3>MAAI Companion Robot and Charging Dock</h3><span class="when">PBL-III IoT, MIT-WPU · Oct 2026 – present</span></div>
+      <p class="tag">Team project · the next MAAI product: a bedside companion that also charges the wearable</p>
+      <p>A bedside companion for the elderly person wearing MAAI. It turns its head toward them, shows a 5" touch screen and animated eyes, listens and speaks, and has a dock on its side where the wearable drops in to charge every night. My side is the robot's software and system behaviour, and the product direction as co-founder; the enclosure is my teammate's design.</p>
+      <ul>
+        <li><b>Architecture</b>: a Raspberry Pi 5 in the deck handles speech, vision and the display; an ESP32-S3 in the head drives two round GC9A01 eye displays, a 24 GHz mmWave presence radar (HLK-LD2450), MPR121 capacitive touch pads and the arm servos, linked to the Pi over USB.</li>
+        <li><b>Sensing</b>: Pi Camera Module 3 as the nose, a MAX9814 microphone, the radar in the forehead for presence and position tracking, and touch pads for petting.</li>
+        <li><b>Motion and voice</b>: an MG996R pan servo rotates the head ±70° on an LED collar; two MG90S arms; a 3 W speaker through an I²S amplifier; a red help button and a hardware camera-privacy switch on the deck.</li>
+        <li><b>Charging dock</b>: a pocket on the deck profiled to the real wearable casing, with the cable routed from a Pi USB port through the deck wall into the pocket.</li>
+      </ul>
+      <div class="chips"><span class="chip">Raspberry Pi 5</span><span class="chip">ESP32-S3</span><span class="chip">mmWave radar</span><span class="chip">Servos</span><span class="chip">I²S audio</span><span class="chip">GC9A01</span><span class="chip">3D printing</span></div>
     </div>
   </article>
 
